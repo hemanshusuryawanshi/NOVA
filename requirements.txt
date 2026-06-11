@@ -1,0 +1,27 @@
+# ══════════════════════════════════════
+#  NOVA AI Assistant — Phase 1 Dependencies
+# ══════════════════════════════════════
+
+# ── LLM Engines ──
+groq                          # Primary: Groq cloud (fast, free)
+google-generativeai           # Fallback: Google Gemini (fast, free)
+ollama                        # Offline: Local LLM via Ollama
+
+# ── Voice: Speech-to-Text ──
+openai-whisper                # Local speech recognition
+sounddevice                   # Microphone audio capture
+numpy                         # Audio array processing
+scipy                         # Audio file writing (WAV)
+
+# ── Voice: Text-to-Speech ──
+edge-tts                      # Microsoft Edge TTS (free, emotional)
+pygame                        # Audio playback
+
+# ── Voice: Wake Word ──
+openwakeword                  # Free wake word detection
+
+# ── Utilities ──
+pyyaml                        # Config file parsing
+python-dotenv                 # Load .env secrets
+loguru                        # Beautiful logging
+rich                          # Rich terminal output

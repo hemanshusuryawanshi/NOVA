@@ -1,0 +1,56 @@
+# ╔═══════════════════════════════════════════╗
+# ║     NOVA AI ASSISTANT — CONFIGURATION      ║
+# ╚═══════════════════════════════════════════╝
+
+assistant:
+  name: "Nova"
+  wake_word: "hey_nova"
+  greeting: "Yes sir~? What do you need?"
+
+# ── LLM Engines (Speed Priority) ──
+llm:
+  # Primary: Groq (blazing fast, free)
+  primary:
+    provider: "groq"
+    model: "llama-3.3-70b-versatile"
+    temperature: 0.7
+    max_tokens: 2048
+
+  # Fallback: Google Gemini (fast, free)
+  fallback:
+    provider: "gemini"
+    model: "gemini-2.0-flash"
+    temperature: 0.7
+    max_tokens: 2048
+
+  # Offline: Ollama local (slower, no internet needed)
+  offline:
+    provider: "ollama"
+    model: "llama3.1:8b"
+    temperature: 0.7
+    max_tokens: 2048
+
+# ── Voice Settings ──
+voice:
+  # Speech-to-Text
+  stt_engine: "whisper"
+  whisper_model: "base"          # tiny | base | small | medium
+  silence_threshold: 0.02       # Amplitude threshold for silence detection
+  silence_duration: 1.5          # Seconds of silence before stopping recording
+  sample_rate: 16000
+
+  # Text-to-Speech
+  tts_engine: "edge-tts"
+  tts_voice: "en-US-MichelleNeural"  # Nova's one and only voice
+  emotion_sync: true             # Voice tone matches expression
+
+  # Wake word
+  wake_word_engine: "openwakeword"
+  wake_sensitivity: 0.5          # 0.0-1.0, higher = more sensitive
+
+# ── Personality ──
+personality:
+  sarcasm_level: 0.8             # 0.0 = polite, 1.0 = full sass
+  helpfulness: 0.9
+  warmth: 0.5
+  patience: 0.6
